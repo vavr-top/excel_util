@@ -1,0 +1,41 @@
+# quick_import.py
+import sys
+
+def quick_import():
+    """快速导入脚本"""
+    if len(sys.argv) < 2:
+        print("使用方法: python quick_import.py <excel文件路径> [MySQL数据库名]")
+        print("示例: python quick_import.py data.xlsx my_database")
+        sys.exit(1)
+    
+    excel_path = sys.argv[1]
+    database = sys.argv[2] if len(sys.argv) > 2 else "excel_import"
+    
+    # 配置（根据实际情况修改）
+    config = {
+        'host': 'localhost',
+        'user': 'root',
+        'password': '123456',
+        'database': database
+    }
+    
+    from excel_to_mysql import ExcelToMySQLImporter
+    
+    importer = ExcelToMySQLImporter(**config)
+    
+    print(f"开始导入: {excel_path}")
+    print(f"目标数据库: {database}")
+    print("-" * 50)
+    
+    # 导入
+    results = importer.import_excel(excel_path)
+    
+    # 显示结果
+    print("\n导入完成！")
+    print("生成的表:")
+    for table_name, success in results.items():
+        status = "✅" if success else "❌"
+        print(f"  {status} {table_name}")
+
+if __name__ == "__main__":
+    quick_import()

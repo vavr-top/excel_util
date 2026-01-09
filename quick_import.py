@@ -5,8 +5,10 @@ import glob
 import re
 import pandas as pd
 from excel_to_mysql import ExcelToMySQLImporter
+from typing import Dict
 
-def quick_import():
+
+def quick_import() -> None:
     """快速导入脚本，支持 --dry-run（仅解析并打印将要导入的信息）和 --confirm（真正执行导入）。"""
     import argparse
     parser = argparse.ArgumentParser(description="快速导入 Excel 到 MySQL")
@@ -39,7 +41,7 @@ def quick_import():
     importer = ExcelToMySQLImporter(**config)
 
     # 简单日志到文件
-    def log(msg: str):
+    def log(msg: str) -> None:
         print(msg)
         try:
             with open(log_file, 'a', encoding='utf-8') as f:
